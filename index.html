@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Roger Carias — AI Builder & Automatización Inteligente</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0B0F14;
+    --surface: #10161D;
+    --surface-2: #161E27;
+    --line: #232D38;
+    --text: #E8ECEF;
+    --text-dim: #8B98A5;
+    --text-faint: #566270;
+    --teal: #4FD1C5;
+    --amber: #F2A65A;
+    --font-display: 'Space Grotesk', sans-serif;
+    --font-body: 'Inter', sans-serif;
+    --font-mono: 'JetBrains Mono', monospace;
+  }
+
+  *{ margin:0; padding:0; box-sizing:border-box; }
+
+  html{ scroll-behavior: smooth; }
+
+  body{
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before{
+    content: "";
+    position: fixed; inset: 0;
+    background-image:
+      linear-gradient(var(--line) 1px, transparent 1px),
+      linear-gradient(90deg, var(--line) 1px, transparent 1px);
+    background-size: 64px 64px;
+    opacity: 0.15;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap{ max-width: 980px; margin: 0 auto; padding: 0 28px; position: relative; z-index: 1; }
+
+  a{ color: var(--teal); text-decoration: none; }
+  a:hover{ text-decoration: underline; }
+
+  /* ---------- NAV ---------- */
+  header{
+    position: sticky; top:0; z-index: 10;
+    background: rgba(11,15,20,0.85);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--line);
+  }
+  nav.wrap{
+    display:flex; align-items:center; justify-content: space-between;
+    padding: 18px 28px;
+  }
+  .logo{
+    font-family: var(--font-mono); font-size: 14px; color: var(--teal);
+    letter-spacing: 0.5px;
+  }
+  .navlinks{ display:flex; gap: 28px; font-family: var(--font-mono); font-size: 13px; }
+  .navlinks a{ color: var(--text-dim); }
+  .navlinks a:hover{ color: var(--teal); text-decoration:none; }
+
+  /* ---------- HERO ---------- */
+  .hero{ padding: 88px 0 60px; }
+  .eyebrow{
+    font-family: var(--font-mono); font-size: 13px; color: var(--amber);
+    display:flex; align-items:center; gap: 10px; margin-bottom: 22px;
+  }
+  .eyebrow .dot{
+    width:8px; height:8px; border-radius:50%; background: var(--amber);
+    box-shadow: 0 0 0 3px rgba(242,166,90,0.15);
+  }
+  h1{
+    font-family: var(--font-display); font-weight: 700;
+    font-size: clamp(38px, 6vw, 60px);
+    line-height: 1.05; letter-spacing: -0.02em;
+    color: var(--text);
+    margin-bottom: 18px;
+  }
+  h1 span{ color: var(--teal); }
+  .subhead{
+    font-size: 18px; color: var(--text-dim); max-width: 620px; margin-bottom: 34px;
+  }
+  .hero-meta{
+    display:flex; flex-wrap: wrap; gap: 18px;
+    font-family: var(--font-mono); font-size: 13px; color: var(--text-faint);
+    margin-bottom: 46px;
+  }
+  .hero-meta span{ color: var(--text-dim); }
+
+  .cta-row{ display:flex; gap: 14px; flex-wrap: wrap; margin-bottom: 64px; }
+  .btn{
+    font-family: var(--font-mono); font-size: 13px; padding: 12px 20px;
+    border-radius: 3px; border: 1px solid var(--line);
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary{ background: var(--teal); color: #0B0F14; border-color: var(--teal); font-weight: 600; }
+  .btn-primary:hover{ background: #6fe0d5; text-decoration:none; }
+  .btn-ghost{ color: var(--text); }
+  .btn-ghost:hover{ border-color: var(--teal); color: var(--teal); text-decoration:none; }
+
+  /* ---------- PIPELINE (signature element) ---------- */
+  .pipeline{
+    border: 1px solid var(--line); border-radius: 6px; background: var(--surface);
+    padding: 28px 20px 24px; overflow-x: auto;
+  }
+  .pipeline-label{
+    font-family: var(--font-mono); font-size: 11px; color: var(--text-faint);
+    margin-bottom: 20px; letter-spacing: 0.5px;
+  }
+  .pipeline-track{
+    display:flex; align-items: center; min-width: 640px;
+  }
+  .node{
+    flex: 1; text-align:center; position:relative;
+  }
+  .node-box{
+    font-family: var(--font-mono); font-size: 12px; color: var(--text);
+    background: var(--surface-2); border: 1px solid var(--line);
+    border-radius: 4px; padding: 12px 8px; position: relative; z-index:2;
+  }
+  .node-tag{
+    display:block; font-size: 10px; color: var(--text-faint); margin-top: 4px;
+  }
+  .node.active .node-box{ border-color: var(--teal); color: var(--teal); }
+  .connector{
+    flex: 0 0 36px; height: 1px; background: var(--line); position: relative;
+    overflow: hidden;
+  }
+  .connector::after{
+    content:""; position:absolute; top:0; left:-40%; width: 40%; height: 100%;
+    background: linear-gradient(90deg, transparent, var(--teal), transparent);
+    animation: flow 2.6s linear infinite;
+  }
+  @keyframes flow{
+    0%{ left: -40%; }
+    100%{ left: 100%; }
+  }
+  @media (prefers-reduced-motion: reduce){
+    .connector::after{ animation: none; display:none; }
+  }
+
+  /* ---------- SECTIONS ---------- */
+  section{ padding: 70px 0; border-top: 1px solid var(--line); }
+  .section-head{ display:flex; align-items: baseline; gap: 14px; margin-bottom: 34px; }
+  .section-num{ font-family: var(--font-mono); font-size: 12px; color: var(--text-faint); }
+  h2{
+    font-family: var(--font-display); font-size: 26px; font-weight: 600;
+    letter-spacing: -0.01em;
+  }
+
+  .lead-text{ font-size: 17px; color: var(--text-dim); max-width: 700px; }
+
+  /* built list */
+  .built-grid{ display:grid; gap: 18px; margin-top: 28px; }
+  .built-item{
+    display:grid; grid-template-columns: 90px 1fr; gap: 20px;
+    padding: 20px 0; border-bottom: 1px solid var(--line);
+  }
+  .built-item:last-child{ border-bottom: none; }
+  .built-metric{
+    font-family: var(--font-mono); color: var(--amber); font-size: 15px; font-weight: 600;
+  }
+  .built-desc{ color: var(--text-dim); font-size: 15px; }
+  .built-desc b{ color: var(--text); font-weight: 600; }
+
+  /* stack */
+  .stack-group{ margin-bottom: 26px; }
+  .stack-cat{
+    font-family: var(--font-mono); font-size: 12px; color: var(--teal);
+    margin-bottom: 12px; letter-spacing: 0.4px;
+  }
+  .tags{ display:flex; flex-wrap: wrap; gap: 8px; }
+  .tag{
+    font-family: var(--font-mono); font-size: 12px; color: var(--text-dim);
+    border: 1px solid var(--line); border-radius: 3px; padding: 6px 10px;
+    background: var(--surface);
+  }
+
+  /* experience timeline */
+  .timeline{ position: relative; margin-top: 10px; }
+  .exp-item{
+    display:grid; grid-template-columns: 140px 1fr; gap: 24px;
+    padding: 26px 0; border-bottom: 1px solid var(--line);
+  }
+  .exp-item:last-child{ border-bottom:none; }
+  .exp-date{ font-family: var(--font-mono); font-size: 12px; color: var(--text-faint); padding-top: 3px; }
+  .exp-role{ font-family: var(--font-display); font-size: 18px; font-weight: 600; margin-bottom: 4px; }
+  .exp-company{ font-family: var(--font-mono); font-size: 12px; color: var(--amber); margin-bottom: 12px; }
+  .exp-bullets{ color: var(--text-dim); font-size: 14.5px; }
+  .exp-bullets li{ margin-bottom: 8px; margin-left: 18px; }
+
+  /* certs */
+  .certs{ display:grid; gap: 10px; margin-top: 10px; }
+  .cert-item{
+    font-family: var(--font-mono); font-size: 13px; color: var(--text-dim);
+    display:flex; gap: 10px; align-items:flex-start;
+  }
+  .cert-item::before{ content: "▸"; color: var(--teal); }
+
+  /* contact */
+  .contact{
+    text-align:center; padding: 90px 0 100px;
+  }
+  .contact h2{ font-size: 32px; margin-bottom: 14px; }
+  .contact p{ color: var(--text-dim); margin-bottom: 34px; }
+
+  footer{
+    border-top: 1px solid var(--line); padding: 26px 0;
+    font-family: var(--font-mono); font-size: 12px; color: var(--text-faint);
+    text-align:center;
+  }
+
+  @media (max-width: 640px){
+    .built-item, .exp-item{ grid-template-columns: 1fr; gap: 6px; }
+    .navlinks{ display:none; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <nav class="wrap">
+    <div class="logo">roger.carias</div>
+    <div class="navlinks">
+      <a href="#construido">Construido</a>
+      <a href="#stack">Stack</a>
+      <a href="#experiencia">Experiencia</a>
+      <a href="#contacto">Contacto</a>
+    </div>
+  </nav>
+</header>
+
+<div class="wrap hero">
+  <div class="eyebrow"><span class="dot"></span>DISPONIBLE PARA PROYECTOS FREELANCE</div>
+  <h1>Construyo agentes de IA<br>y <span>automatizaciones</span> que<br>funcionan en producción.</h1>
+  <p class="subhead">AI Builder & Data Engineer con +18 años de experiencia. Diseño agentes conversacionales, arquitecturas RAG, flujos RPA y pipelines de datos sobre el ecosistema Microsoft — de idea a producción, en semanas.</p>
+
+  <div class="hero-meta">
+    <div>📍 <span>Bogotá, Colombia</span></div>
+    <div>✉️ <span>rogers.carias@outlook.com</span></div>
+    <div>📞 <span>+57 300 3007322</span></div>
+    <div>🎓 <span>Microsoft Certified Trainer</span></div>
+  </div>
+
+  <div class="cta-row">
+    <a class="btn btn-primary" href="mailto:rogers.carias@outlook.com">Escríbeme →</a>
+    <a class="btn btn-ghost" href="#experiencia">Ver experiencia</a>
+  </div>
+
+  <div class="pipeline">
+    <div class="pipeline-label">// flujo típico de un proyecto</div>
+    <div class="pipeline-track">
+      <div class="node"><div class="node-box">Problema de negocio<span class="node-tag">discovery</span></div></div>
+      <div class="connector"></div>
+      <div class="node"><div class="node-box">Datos & Sistemas<span class="node-tag">SQL · APIs · SharePoint</span></div></div>
+      <div class="connector"></div>
+      <div class="node active"><div class="node-box">Agente de IA / RAG<span class="node-tag">Copilot Studio · LangChain</span></div></div>
+      <div class="connector"></div>
+      <div class="node"><div class="node-box">Automatización<span class="node-tag">Power Automate</span></div></div>
+      <div class="connector"></div>
+      <div class="node"><div class="node-box">Resultado medible<span class="node-tag">producción</span></div></div>
+    </div>
+  </div>
+</div>
+
+<section id="construido">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num">01</span><h2>Lo que he construido</h2></div>
+    <p class="lead-text">Impacto medible en +80 proyectos ejecutados en 5 países de LatAm.</p>
+
+    <div class="built-grid">
+      <div class="built-item">
+        <div class="built-metric">+80.000</div>
+        <div class="built-desc"><b>Incidentes resueltos automáticamente</b> por agentes de IA conversacionales construidos con Microsoft Copilot Studio, eliminando intervención manual y reduciendo tiempos de respuesta de horas a segundos.</div>
+      </div>
+      <div class="built-item">
+        <div class="built-metric">RAG</div>
+        <div class="built-desc"><b>Arquitecturas Retrieval-Augmented Generation</b> conectando LLMs con bases de conocimiento empresariales para respuestas contextualizadas en tiempo real.</div>
+      </div>
+      <div class="built-item">
+        <div class="built-metric">E2E</div>
+        <div class="built-desc"><b>Pipelines de datos completos</b> con Microsoft Fabric, Power BI y SQL Server, habilitando dashboards analíticos y decisiones basadas en datos para clientes enterprise y PYMES.</div>
+      </div>
+      <div class="built-item">
+        <div class="built-metric">MCP</div>
+        <div class="built-desc"><b>Integraciones vía Model Context Protocol</b>, conectando agentes de IA con herramientas externas y fuentes de datos de forma estandarizada.</div>
+      </div>
+      <div class="built-item">
+        <div class="built-metric">+50.000h</div>
+        <div class="built-desc"><b>Horas de desarrollo acumuladas</b> liderando técnicamente proyectos de automatización, datos e IA, de prototipo a producción en semanas, no meses.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="stack">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num">02</span><h2>Stack técnico</h2></div>
+
+    <div class="stack-group">
+      <div class="stack-cat">AI & Machine Learning</div>
+      <div class="tags">
+        <span class="tag">Python</span><span class="tag">LangChain</span><span class="tag">FastAPI</span>
+        <span class="tag">Azure OpenAI</span><span class="tag">RAG</span><span class="tag">Prompt Engineering</span>
+        <span class="tag">Agentes de IA</span><span class="tag">Model Context Protocol</span>
+        <span class="tag">ChatGPT</span><span class="tag">Claude</span><span class="tag">Gemini</span>
+      </div>
+    </div>
+
+    <div class="stack-group">
+      <div class="stack-cat">Data Engineering & Analytics</div>
+      <div class="tags">
+        <span class="tag">Microsoft Fabric</span><span class="tag">Power BI</span><span class="tag">SQL Server</span>
+        <span class="tag">ETL/ELT</span><span class="tag">Dataverse</span><span class="tag">Modelado de datos</span>
+      </div>
+    </div>
+
+    <div class="stack-group">
+      <div class="stack-cat">Automatización & RPA</div>
+      <div class="tags">
+        <span class="tag">Power Automate</span><span class="tag">RPA</span><span class="tag">Orquestación E2E</span>
+        <span class="tag">Conectores personalizados</span>
+      </div>
+    </div>
+
+    <div class="stack-group">
+      <div class="stack-cat">Backend & Integraciones</div>
+      <div class="tags">
+        <span class="tag">.NET / ASP.NET</span><span class="tag">APIs REST</span><span class="tag">Azure Functions</span>
+        <span class="tag">SharePoint Online</span><span class="tag">Microsoft 365</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="experiencia">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num">03</span><h2>Experiencia profesional</h2></div>
+
+    <div class="timeline">
+      <div class="exp-item">
+        <div class="exp-date">Jun 2025 — Mar 2026</div>
+        <div>
+          <div class="exp-role">Especialista en IA y Automatización</div>
+          <div class="exp-company">Bimind</div>
+          <ul class="exp-bullets">
+            <li>Construí agentes de IA conversacionales desde cero con Microsoft Copilot Studio, iterando con usuarios hasta lograr adopción real en producción.</li>
+            <li>Desarrollé flujos RPA integrados con agentes de IA, conectando sistemas vía APIs REST, Dataverse y SharePoint.</li>
+            <li>Implementé integraciones vía Model Context Protocol para expandir capacidades de los agentes.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">2013 — 2024</div>
+        <div>
+          <div class="exp-role">CTO</div>
+          <div class="exp-company">Bitsideas</div>
+          <ul class="exp-bullets">
+            <li>Lideré +80 proyectos de automatización, datos e IA en 5 países, con +50.000 horas de consultoría acumuladas.</li>
+            <li>Construí bots inteligentes con Power Virtual Agents (hoy Copilot Studio), automatizando procesos de negocio end-to-end.</li>
+            <li>Fortalecí la firma como Microsoft Partner en Data & AI, Digital & App Innovation y Cloud Solutions.</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="exp-item">
+        <div class="exp-date">2007 — 2013</div>
+        <div>
+          <div class="exp-role">SharePoint Developer</div>
+          <div class="exp-company">Microsoft</div>
+          <ul class="exp-bullets">
+            <li>Desarrollé e integré soluciones empresariales con SharePoint, .NET y SQL Server.</li>
+            <li>Construí la base técnica de mi evolución posterior hacia Data & AI.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="certificaciones">
+  <div class="wrap">
+    <div class="section-head"><span class="section-num">04</span><h2>Certificaciones</h2></div>
+    <div class="certs">
+      <div class="cert-item">Microsoft Certified: Líder de transformación de IA</div>
+      <div class="cert-item">Microsoft Applied Skills: Create agents in Microsoft Copilot Studio</div>
+      <div class="cert-item">Microsoft Applied Skills: Implementación de inteligencia en tiempo real con Microsoft Fabric</div>
+      <div class="cert-item">Microsoft Applied Skills: Creación y administración de aplicaciones de lienzo con Power Apps</div>
+      <div class="cert-item">Microsoft Applied Skills: Creación y administración de procesos automatizados con Power Automate</div>
+      <div class="cert-item">Microsoft Certified: Fabric Data Engineer Associate</div>
+      <div class="cert-item">Microsoft Certified Solutions Developer: App Builder Charter Member</div>
+      <div class="cert-item">Microsoft Certified Trainer (MCT)</div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contacto">
+  <div class="wrap">
+    <h2>¿Tienes un proceso que automatizar<br>o un agente de IA que construir?</h2>
+    <p>Respondo rápido. Trabajo en español.</p>
+    <div class="cta-row" style="justify-content:center;">
+      <a class="btn btn-primary" href="mailto:rogers.carias@outlook.com">rogers.carias@outlook.com</a>
+      <a class="btn btn-ghost" href="tel:+573003007322">+57 300 3007322</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Roger Carias — Bogotá, Colombia — Actualizado 2026
+</footer>
+
+</body>
+</html>
